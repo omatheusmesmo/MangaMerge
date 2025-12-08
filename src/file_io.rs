@@ -27,3 +27,9 @@ pub fn read_chapters(input_dir: &PathBuf) -> AppResult<Vec<PathBuf>> {
 
     Ok(chapter_paths)
 }
+
+pub fn get_file_size(path: &PathBuf) -> AppResult<u64> {
+    let metadata =
+        fs::metadata(path).map_err(|e| format!("Failed to read metadata for {:?}: {}", path, e))?;
+    Ok(metadata.len())
+}
